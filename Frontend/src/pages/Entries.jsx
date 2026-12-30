@@ -33,22 +33,6 @@ function Entries() {
         fetchData();
     }, []);
 
-    const refreshVotes = async (entryId) => {
-        try {
-            const token = localStorage.getItem("token");
-    
-            const response = await fetch(`${import.meta.env.VITE_API_URL}/entries`, {
-                headers: {
-                    Authorization: token ? `Bearer ${token}` : "",
-                },
-            });
-            const body = await response.json();
-            setData(body.data.entries);
-        } catch (err) {
-            console.error("Error actualizando votos:", err);
-        }
-    };
-    
     const getCurrentUserId = () => {
         const token = localStorage.getItem("token");
 
@@ -107,13 +91,11 @@ function Entries() {
                             </p>
 
                             <div className="card-footer">
-                                {currentUser !== entry.userId ? (
-                                    <VoteEntry id={entry.id} hasVoted={entry.hasVoted} onVote={() => refreshVotes(entry.id)} />
-
-                                ) : null}
-                                <p className="votes">
-                                    {entry.voteCount} Me gustas
-                                </p>
+                                <VoteEntry
+                                    id={entry.id}
+                                    voteCount={entry.voteCount}
+                                    isOwner={currentUser === entry.userId}
+                                />
                                 {currentUser === entry.userId ? (
                                     <DeleteEntry id={entry.id} />
                                 ) : null}

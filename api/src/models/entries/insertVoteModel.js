@@ -47,8 +47,9 @@ const insertVoteModel = async (value, entryId, userId) => {
 
   if (existing.length > 0) {
     // Si ya existe un voto, no permitimos votar otra vez
-    return res.status(400).send({ message: 'Ya has votado esta entrada.' });
-}
+    voteAlreadyExistsError();
+  }
+
   // 2) Inserta el voto
   await pool.query(
     `INSERT INTO entryVotes(id, value, entryId, userId) 
@@ -64,7 +65,7 @@ const insertVoteModel = async (value, entryId, userId) => {
     [entryId]
   );
 
-  return voteCount, existing;
+  return voteCount;
 };
 
 export default insertVoteModel;

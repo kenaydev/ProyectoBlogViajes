@@ -11,6 +11,10 @@ const GetEntriesByPlaceAndCategory = () => {
 
     useEffect(() => {
         const fetchEntries = async () => {
+            // Limpiamos los resultados de la búsqueda anterior.
+            setEntries([]);
+            setLoading(true);
+
             try {
                 const res = await fetch(
                     `${
@@ -102,10 +106,11 @@ const GetEntriesByPlaceAndCategory = () => {
                                         ).toLocaleDateString()}
                                     </p>
                                     <div className="card-footer">
-                                        <VoteEntry id={entry.id} />
-                                        <p className="votes">
-                                            {entry.voteCount} Me gusta
-                                        </p>
+                                        <VoteEntry
+                                            id={entry.id}
+                                            voteCount={entry.voteCount}
+                                            isOwner={currentUser === entry.userId}
+                                        />
                                         {currentUser === entry.userId ? (
                                             <DeleteEntry id={entry.id} />
                                         ) : null}

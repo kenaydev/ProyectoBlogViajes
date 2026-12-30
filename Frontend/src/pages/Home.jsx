@@ -1,4 +1,4 @@
-import Entries from "./Entries";
+import { Outlet } from "react-router-dom";
 import Sidebar from "../components/SideBar";
 import "../styles/home.css";
 
@@ -9,7 +9,7 @@ function Home({ theme }) {
                 <Sidebar theme={theme} />
             </section>
             <main className="main-container">
-                <Entries />
+                <Outlet />
             </main>
         </div>
     );

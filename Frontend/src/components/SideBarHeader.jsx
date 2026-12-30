@@ -11,16 +11,15 @@ const SidebarHeader = ({ theme }) => {
 
     const handleInputChangePlace = (e) => {
         setEntriesPlace(e.target.value);
-        toggleSidebar();
     };
 
     const handleInputChangeCategory = (e) => {
         setEntriesCategory(e.target.value);
-        toggleSidebar();
     };
 
     const handleSearch = () => {
         if (entriesPlace || entriesCategory) {
+            clearErrorMessage();
             if (entriesPlace && entriesCategory) {
                 navigate(
                     `/entries/place/${entriesPlace}/category/${entriesCategory}`,
