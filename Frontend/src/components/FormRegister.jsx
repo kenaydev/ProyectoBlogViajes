@@ -25,7 +25,7 @@ const RegisterForm = () => {
             const r = await registerUserService({ username, email, password });
             setRta(r);
         } catch (error) {
-            setError(error);
+            setError(error.message);
         }
     };
 

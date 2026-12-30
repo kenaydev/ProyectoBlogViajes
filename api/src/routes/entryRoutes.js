@@ -17,7 +17,6 @@ import getEntriesById from '../controllers/entries/getEntriesById.js';
 
 // Importamos las funciones controladoras de los middleware de errores
 import errorRouteController from '../controllers/errors/errorRouteController.js';
-import errorController from '../controllers/errors/errorController.js';
 
 // Importamos la función controladora del middleware de orden por votos
 import getEntriesOrderedController from '../controllers/entries/getEntriesOrderedController.js';
@@ -102,8 +101,5 @@ router.get('/entries/order/ordered-by-date', getEntriesOrderedByDateController);
 
 // Middleware de ruta no encontrada.
 router.use(errorRouteController);
-
-// Middleware de gestión de errores.
-router.use(errorController);
 
 export default router;

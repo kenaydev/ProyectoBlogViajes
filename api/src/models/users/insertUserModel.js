@@ -11,20 +11,20 @@ import {
 const insertUserModel = async (username, email, password) => {
   const pool = await getPool();
 
-  // Comprobar si hay usuarios con ese email
+  // Comprobar si hay usuarios con ese nombre
   let [users] = await pool.query(`SELECT id FROM users WHERE username = ?`, [
     username,
   ]);
 
-  if (users.lenght > 0) {
-    emailAlreadyRegisteredError();
+  if (users.length > 0) {
+    userAlreadyRegisteredError();
   }
 
-  // Comprobar si hay usuarios con ese nombre
+  // Comprobar si hay usuarios con ese email
   [users] = await pool.query(`SELECT id FROM users WHERE email = ?`, [email]);
 
-  if (users.lenght > 0) {
-    userAlreadyRegisteredError;
+  if (users.length > 0) {
+    emailAlreadyRegisteredError();
   }
 
   // Encriptar la password
