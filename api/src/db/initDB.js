@@ -57,7 +57,7 @@ const main = async () => {
         // Tabla de votos.
         await pool.query(`
     CREATE TABLE IF NOT EXISTS entryVotes (
-    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    id CHAR(36) PRIMARY KEY NOT NULL,
     value TINYINT UNSIGNED NOT NULL,
     userId CHAR(36) NOT NULL,
     entryId CHAR(36) NOT NULL,

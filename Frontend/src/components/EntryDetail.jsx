@@ -77,11 +77,11 @@ const EntryDetail = () => {
                     {entry.post.username})
                 </p>
                 <div className="card-footer">
-                    {currentUser !== entry.post.userId ? (
-                        <VoteEntry id={entry.post.id} />
-                    ) : null}
-
-                    <p className="votes">{entry.post.voteCount} Me gusta</p>
+                    <VoteEntry
+                        id={entry.post.id}
+                        voteCount={entry.post.voteCount}
+                        isOwner={currentUser === entry.post.userId}
+                    />
                     {currentUser === entry.post.userId ? (
                         <DeleteEntry id={entry.post.id} />
                     ) : null}

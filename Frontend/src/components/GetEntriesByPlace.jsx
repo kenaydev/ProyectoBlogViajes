@@ -103,10 +103,11 @@ const GetEntriesByPlace = ({ entriesPlace }) => {
                                         ).toLocaleDateString()}
                                     </p>
                                     <div className="card-footer">
-                                        <VoteEntry id={entry.id} />
-                                        <p className="votes">
-                                            {entry.voteCount} Me gusta
-                                        </p>
+                                        <VoteEntry
+                                            id={entry.id}
+                                            voteCount={entry.voteCount}
+                                            isOwner={currentUser === entry.userId}
+                                        />
                                         {currentUser === entry.userId ? (
                                             <DeleteEntry id={entry.id} />
                                         ) : null}

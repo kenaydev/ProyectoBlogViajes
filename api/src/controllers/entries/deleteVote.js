@@ -1,26 +1,16 @@
-import getPool from "../../db/getPool.js";
+import deleteVoteModel from "../../models/entries/deleteVoteModel.js";
 
 const deleteVote = async (req, res, next) => {
   try {
-    const pool = await getPool();
-
     const { id: entryId } = req.params;
     const userId = req.user.id;
 
-    const [result] = await pool.query(
-      `DELETE FROM entryVotes WHERE entryId = ? AND userId = ?`,
-      [entryId, userId]
-    );
-
-    if (result.affectedRows === 0) {
-      const err = new Error("No se encontró el voto para eliminar.");
-      err.httpStatus = 404;
-      throw err;
-    }
+    const totalVotes = await deleteVoteModel(entryId, userId);
 
     res.send({
       status: "ok",
       message: "Voto eliminado correctamente",
+      data: { totalVotes },
     });
   } catch (err) {
     next(err);

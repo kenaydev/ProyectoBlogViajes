@@ -5,7 +5,7 @@ const deleteVoteModel = async (entryId, userId) => {
   const pool = await getPool();
 
   // 1) Borra el voto del usuario en esa entrada
-  const [result] = await pool.query(
+  await pool.query(
     `DELETE FROM entryVotes 
     WHERE entryId = ? AND userId = ?`,
     [entryId, userId]
@@ -19,7 +19,7 @@ const deleteVoteModel = async (entryId, userId) => {
     [entryId]
   );
 
-  return voteCount, result;
+  return voteCount;
 };
 
 export default deleteVoteModel;

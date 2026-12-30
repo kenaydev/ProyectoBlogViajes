@@ -24,6 +24,8 @@ import getEntriesOrderedController from '../controllers/entries/getEntriesOrdere
 // Importamos la función controladora del middleware de orden por fecha
 import getEntriesOrderedByDateController from '../controllers/entries/getEntriesOrderedByDateController.js';
 
+import getPool from '../db/getPool.js';
+
 import express from 'express';
 const router = express.Router();
 
