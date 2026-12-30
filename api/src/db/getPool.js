@@ -16,18 +16,25 @@ let pool;
 // Crea una función asíncrona para obtener una conexión a la base de datos.
 const getPool = async () => {
   try {
-    // Creamos una pool temporal.
-    const poolTemp = mysql.createPool({
-      host: MYSQL_HOST,
-      user: MYSQL_USER,
-      password: MYSQL_PASSWORD,
-    });
-
-    // Con el pool temporal creamos la base de datos si no existe.
-    await poolTemp.query(`CREATE DATABASE IF NOT EXISTS ${MYSQL_DATABASE}`);
     // Si no existe un pool de conexiones, créalo.
     if (!pool) {
-      pool = mysql.createPool({
+      // Con una conexión temporal creamos la base de datos si no existe.
+      const connection = await mysql.createConnection({
+        host: MYSQL_HOST,
+        user: MYSQL_USER,
+        password: MYSQL_PASSWORD,
+      });
+
+      try {
+        await connection.query(
+          `CREATE DATABASE IF NOT EXISTS ${MYSQL_DATABASE}`
+        );
+      } finally {
+        // Cerramos la conexión temporal para no agotar las de MySQL.
+        await connection.end();
+      }
+
+      pool ??= mysql.createPool({
         connectionLimit: 10, // Establece un límite máximo de conexiones. Por defecto 10.
         host: MYSQL_HOST,
         user: MYSQL_USER,
