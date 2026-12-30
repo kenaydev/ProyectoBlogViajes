@@ -27,13 +27,18 @@ const newUserSchema = joi.object({
 
   password: joiPassword
     .string()
+    .min(8)
     .minOfSpecialCharacters(1)
     .minOfUppercase(1)
     .minOfLowercase(1)
+    .minOfNumeric(1)
     .noWhiteSpaces()
     .onlyLatinCharacters()
     .required()
-    .messages(joiErrorMessages),
+    .messages({
+      ...joiErrorMessages,
+      'string.min': 'La contraseña debe tener al menos {#limit} caracteres',
+    }),
 });
 
 export default newUserSchema;

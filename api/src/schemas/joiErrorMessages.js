@@ -14,6 +14,7 @@ const joiErrorMessages = {
         'La contraseña debe contener al menos una mayúscula',
     'password.minOfLowercase':
         'La contraseña debe contener al menos una minúscula',
+    'password.minOfNumeric': 'La contraseña debe contener al menos un número',
     'password.minOfSpecialCharacters':
         'La contraseña debe contener al menos un carácter especial',
     'password.noWhiteSpaces': 'La contraseña no puede contener espacios',
