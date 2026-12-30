@@ -3,6 +3,7 @@ import { Route, Routes } from "react-router-dom";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
+import Entries from "./pages/Entries";
 import NewEntry from "./pages/NewEntry";
 // import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -57,32 +58,33 @@ const App = () => {
                 />
                 <Routes>
                     <Route path="/newEntry" element={<NewEntry />} />
-                    <Route
-                        path="/"
-                        element={
-                            <Home theme={theme} toggleTheme={toggleTheme} />
-                        }
-                    />
                     <Route path="/register" element={<Register />} />
                     <Route
                         path="/login"
                         element={<FormLogin onLogin={handleLogin} />}
                     />
-                    <Route
-                        path="/entries/place/:place/category/:category" // Nueva ruta para lugar y categoría
-                        element={<GetEntriesByPlaceAndCategory />}
-                    />
-                    <Route
-                        path="/entries/place/:entriesPlace"
-                        element={<EntriesByPlace />}
-                    />
-                    <Route
-                        path="/entries/category/:entriesCategory"
-                        element={<EntriesByCategory />}
-                    />
                     <Route path="/entries/:entryId" element={<EntryDetail />} />
-                    <Route path="/OrderByvotes" element={<OrderByVotes />} />
-                    <Route path="/OrderByDate" element={<OrderByDate />} />
+                    {/* Los listados comparten Home para no perder el menú lateral */}
+                    <Route element={<Home theme={theme} />}>
+                        <Route path="/" element={<Entries />} />
+                        <Route
+                            path="/entries/place/:place/category/:category" // Nueva ruta para lugar y categoría
+                            element={<GetEntriesByPlaceAndCategory />}
+                        />
+                        <Route
+                            path="/entries/place/:entriesPlace"
+                            element={<EntriesByPlace />}
+                        />
+                        <Route
+                            path="/entries/category/:entriesCategory"
+                            element={<EntriesByCategory />}
+                        />
+                        <Route
+                            path="/OrderByvotes"
+                            element={<OrderByVotes />}
+                        />
+                        <Route path="/OrderByDate" element={<OrderByDate />} />
+                    </Route>
                 </Routes>
                 <Footer />
             </div>

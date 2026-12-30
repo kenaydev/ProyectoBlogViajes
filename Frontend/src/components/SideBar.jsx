@@ -19,6 +19,7 @@ const Sidebar = ({ theme }) => {
 
     const handleSearch = () => {
         if (entriesPlace || entriesCategory) {
+            clearErrorMessage();
             if (entriesPlace && entriesCategory) {
                 navigate(
                     `/entries/place/${entriesPlace}/category/${entriesCategory}`,

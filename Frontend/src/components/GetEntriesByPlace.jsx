@@ -10,6 +10,10 @@ const GetEntriesByPlace = ({ entriesPlace }) => {
 
     useEffect(() => {
         const fetchEntries = async () => {
+            // Limpiamos los resultados de la búsqueda anterior.
+            setData([]);
+            setLoading(true);
+
             try {
                 const res = await fetch(
                     `${

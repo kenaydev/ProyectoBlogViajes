@@ -11,6 +11,10 @@ const GetEntriesByPlaceAndCategory = () => {
 
     useEffect(() => {
         const fetchEntries = async () => {
+            // Limpiamos los resultados de la búsqueda anterior.
+            setEntries([]);
+            setLoading(true);
+
             try {
                 const res = await fetch(
                     `${
